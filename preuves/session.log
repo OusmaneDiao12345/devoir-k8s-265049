@@ -176,4 +176,90 @@ namespace  : ex-265049 (uid 7cf4fc2b-1de5-48db-ad6e-0993ad12388a)
 nœuds      : docker-desktop=192.168.65.3 uid=6967e398-82ca-4b50-8a8e-6b24ee8c3070 créé=2026-11-25T19:52:00Z 
 kubelet    : v1.36.1
 EMPREINTE  : 3bc9ccc6fcf4
-[20:21:40 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ 
+[20:21:40 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ git add k8s preuves
+[20:22:19 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ git commit -m "ex0 : dém arrage"
+[develop a8fa4fa] ex0 : démarrage
+ Committer: MacBook Pro <macbookpro@192.168.1.7>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 6 files changed, 239 insertions(+)
+ create mode 100644 k8s/00-namespace.yaml
+ create mode 100644 k8s/01-quota.yaml
+ create mode 100644 k8s/02-config.yaml
+ create mode 100644 k8s/02-secret.sh
+ create mode 100644 preuves/empreinte-s1.txt
+ create mode 100644 preuves/session.log
+[20:22:29 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ git push
+remote: Permission to layely2/devoir-k8s-depot-etudiant.git denied to OusmaneDiao12345.
+fatal: unable to access 'https://github.com/layely2/devoir-k8s-depot-etudiant/': The requested URL returned error: 403
+[20:22:44 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ git remote set-url origi n https://github.com/OusmaneDiao12345/devoir-k8s-265049.git
+[20:24:29 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ git config user.name "Ou smane Ba"
+[20:24:38 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ git config user.email "t on-email@exemple.sn"
+[20:24:46 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ git config user.email "t on-email@exemple.sn"[C[1Pn"[1Pn"[1Pn"[1Pn"[1Pn"[1Pn"[1Pn"[1Pn"[1Pn"[1Pn"[1Pn"[1Pn"[1Pn"[1Pn"[1Pn"[1Pn"[1P"[1Pn"[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cn"[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cn" [K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[1Pn"
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[1Pn"[1Pn"[1Pn"gn"in"tn" n" [A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Crn""[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cen"mn"on"tn"en" n"sn"en"tn"-n"un"rn"ln" n"on"rn"in"gn"in"[Cn" n"hn"tn"tn"pn"sn":n"/n"/n"gn"in"tn"hn"un"bn".n"cn"on"mn"/n"On"un"sn"mn"an"[Cn"en"Dn"in"an"on"1n"2n"3n"4n"5n"/n"dn"en"vn"on"in"rn"-n"kn"8n"sn"-n"2n"6n"5n"0n"4n"9n".n"gn"in"tn"
+> c[K
+[20:27:05 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ git remote set-url origi n https://github.com/OusmaneDiao12345/devoir-k8s-265049.git
+[20:27:09 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ clear
+[3J[H[2J[20:27:17 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ git config user.email "o usmoneebah12@gmail.com"
+[20:27:28 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ git config user.name "Ou smane Ba"
+[20:27:45 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ git commit --amend --res et-author --no-edit
+[develop 74280bb] ex0 : démarrage
+ 6 files changed, 239 insertions(+)
+ create mode 100644 k8s/00-namespace.yaml
+ create mode 100644 k8s/01-quota.yaml
+ create mode 100644 k8s/02-config.yaml
+ create mode 100644 k8s/02-secret.sh
+ create mode 100644 preuves/empreinte-s1.txt
+ create mode 100644 preuves/session.log
+[20:27:54 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ git branch -M main
+[20:28:04 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ git push -u origin main
+Enumerating objects: 26, done.
+Counting objects:   3% (1/26)Counting objects:   7% (2/26)Counting objects:  11% (3/26)Counting objects:  15% (4/26)Counting objects:  19% (5/26)Counting objects:  23% (6/26)Counting objects:  26% (7/26)Counting objects:  30% (8/26)Counting objects:  34% (9/26)Counting objects:  38% (10/26)Counting objects:  42% (11/26)Counting objects:  46% (12/26)Counting objects:  50% (13/26)Counting objects:  53% (14/26)Counting objects:  57% (15/26)Counting objects:  61% (16/26)Counting objects:  65% (17/26)Counting objects:  69% (18/26)Counting objects:  73% (19/26)Counting objects:  76% (20/26)Counting objects:  80% (21/26)Counting objects:  84% (22/26)Counting objects:  88% (23/26)Counting objects:  92% (24/26)Counting objects:  96% (25/26)Counting objects: 100% (26/26)Counting objects: 100% (26/26), done.
+Delta compression using up to 8 threads
+Compressing objects:   4% (1/21)Compressing objects:   9% (2/21)Compressing objects:  14% (3/21)Compressing objects:  19% (4/21)Compressing objects:  23% (5/21)Compressing objects:  28% (6/21)Compressing objects:  33% (7/21)Compressing objects:  38% (8/21)Compressing objects:  42% (9/21)Compressing objects:  47% (10/21)Compressing objects:  52% (11/21)Compressing objects:  57% (12/21)Compressing objects:  61% (13/21)Compressing objects:  66% (14/21)Compressing objects:  71% (15/21)Compressing objects:  76% (16/21)Compressing objects:  80% (17/21)Compressing objects:  85% (18/21)Compressing objects:  90% (19/21)Compressing objects:  95% (20/21)Compressing objects: 100% (21/21)Compressing objects: 100% (21/21), done.
+Writing objects:   3% (1/26)Writing objects:   7% (2/26)Writing objects:  11% (3/26)Writing objects:  15% (4/26)Writing objects:  19% (5/26)Writing objects:  23% (6/26)Writing objects:  26% (7/26)Writing objects:  30% (8/26)Writing objects:  34% (9/26)Writing objects:  38% (10/26)Writing objects:  42% (11/26)Writing objects:  46% (12/26)Writing objects:  53% (14/26)Writing objects:  57% (15/26)Writing objects:  61% (16/26)Writing objects:  65% (17/26)Writing objects:  69% (18/26)Writing objects:  73% (19/26)Writing objects:  76% (20/26)Writing objects:  80% (21/26)Writing objects:  84% (22/26)Writing objects:  88% (23/26)Writing objects:  96% (25/26)Writing objects: 100% (26/26)Writing objects: 100% (26/26), 630.44 KiB | 52.54 MiB/s, done.
+Total 26 (delta 3), reused 16 (delta 2), pack-reused 0 (from 0)
+remote: Resolving deltas:   0% (0/3)[Kremote: Resolving deltas:  33% (1/3)[Kremote: Resolving deltas:  66% (2/3)[Kremote: Resolving deltas: 100% (3/3)[Kremote: Resolving deltas: 100% (3/3), done.[K
+To https://github.com/OusmaneDiao12345/devoir-k8s-265049.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+[20:28:15 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ clear
+[3J[H[2J[20:30:38 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ kubectl apply -f k8s/01- quota.yaml -f k8s/02-config.yaml
+resourcequota/quota created
+limitrange/limites created
+configmap/etudiant created
+[20:30:40 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ bash k8s/02-secret.sh
+Mot de passe PostgreSQL : 
+secret/db-secret created
+[20:31:03 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ clear; kubectl describe  resourcequota,limitrange -n $NS
+[3J[H[2JName:                   quota
+Namespace:              ex-265049
+Resource                Used  Hard
+--------                ----  ----
+limits.memory           0     3Gi
+persistentvolumeclaims  0     2
+pods                    0     20
+requests.cpu            0     1
+requests.memory         0     1Gi
+
+
+Name:       limites
+Namespace:  ex-265049
+Type        Resource  Min  Max  Default Request  Default Limit  Max Limit/Request Ratio
+----        --------  ---  ---  ---------------  -------------  -----------------------
+Container   memory    -    -    32Mi             128Mi          -
+Container   cpu       -    -    20m              -              -
+[20:31:31 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ kubectl get secret db-se cret -n $NS -o jsonpath='{.data.POSTGRES_PASSWORD}' | base64 -d; echo
+Passer1234
+[20:33:10 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ git add k8s preuves
+[20:34:03 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ 
