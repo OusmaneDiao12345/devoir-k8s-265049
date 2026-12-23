@@ -1,0 +1,179 @@
+
+The default interactive shell is now zsh.
+To update your account to use zsh, please run `chsh -s /bin/zsh`.
+For more details, please visit https://support.apple.com/kb/HT208050.
+[?1034hbash-3.2$ source scripts/params.sh 265049
+==== Paramètres personnels — matricule 265049 ====
+Namespace .............. ex-265049
+Réplicas de l'API ...... 3
+Limite mémoire API ..... 96Mi
+NodePort front ......... 30149
+NodePort Adminer ....... 31149
+Base PostgreSQL ........ isi_265049
+Couleur du front ....... slateblue
+Nœud ................... 
+Accès aux NodePorts .... http://127.0.0.1:<port>
+[20:05:26 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ ls k8s
+[20:05:26 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ kubectl get nodes -o wid ekubectl config use-context docker-desktop
+error: unable to match a printer suitable for the output format "widekubectl", allowed formats are: custom-columns,custom-columns-file,go-template,go-template-file,json,jsonpath,jsonpath-as-json,jsonpath-file,kyaml,name,template,templatefile,wide,yaml
+[20:11:59 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ kubectl get nodes
+NAME             STATUS   ROLES           AGE   VERSION
+docker-desktop   Ready    control-plane   28d   v1.36.1
+[20:11:59 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ ls k8scat > k8s/00-names pace.yaml <<'EOF'
+> apiVersion: v1
+> kind: Namespace
+> metadata:
+>   name: ex-265049
+>   labels:
+>     isi.sn/matricule: "265049"
+>     isi.sn/devoir: kubernetes
+> EOF
+ls: k8scat: No such file or directory
+[20:12:42 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ cat > k8s/01-quota.yaml  <<'EOF'
+> apiVersion: v1
+> kind: ResourceQuota
+> metadata:
+>   name: quota
+>   namespace: ex-265049
+> spec:
+>   hard:
+>     pods: "20"
+>     requests.cpu: "1"
+>     requests.memory: 1Gi
+>     limits.memory: 3Gi
+>     persistentvolumeclaims: "2"
+> ---
+> apiVersion: v1
+> kind: LimitRange
+> metadata:
+>   name: limites
+>   namespace: ex-265049
+> spec:
+>   limits:
+>     - type: Container
+>       defaultRequest:
+>         cpu: 20m
+>         memory: 32Mi
+>       default:
+>         memory: 128Mi
+> EOF
+[20:13:09 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ cat > k8s/02-config.yaml  <<'EOF'
+> apiVersion: v1
+> kind: ConfigMap
+> metadata:
+>   name: etudiant
+>   namespace: ex-265049
+> data:
+>   MATRICULE: "265049"
+>   NOM_COMPLET: "Ousmane Ba"
+>   COULEUR: slateblue
+> EOF
+[20:13:28 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ cat > k8s/02-secret.sh < <'EOF'
+> #!/usr/bin/env bash
+> set -euo pipefail
+> read -rsp "Mot de passe PostgreSQL : " PGPASS
+> echo
+> kubectl -n "$NS" create secret generic db-secret \
+>   --from-literal=POSTGRES_USER=isi \
+>   --from-literal=POSTGRES_PASSWORD="$PGPASS" \
+>   --from-literal=POSTGRES_DB="$DB_NAME" \
+>   --dry-run=client -o yaml | kubectl apply -f -
+> EOF
+[20:13:46 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ ls k8s
+00-namespace.yaml	02-config.yaml
+01-quota.yaml		02-secret.sh
+[20:13:56 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ source scripts/params.sh  265049
+==== Paramètres personnels — matricule 265049 ====
+Namespace .............. ex-265049
+Réplicas de l'API ...... 3
+Limite mémoire API ..... 96Mi
+NodePort front ......... 30149
+NodePort Adminer ....... 31149
+Base PostgreSQL ........ isi_265049
+Couleur du front ....... slateblue
+Nœud ................... docker-desktop
+Accès aux NodePorts .... http://127.0.0.1:<port>
+[20:13:56 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ ./scripts/setup-cluster. shcat > k8s/00-namespace.yaml <<'EOF'
+> apiVersion: v1
+> kind: Namespace
+> metadata:
+>   name: ex-265049
+>   labels:
+>     isi.sn/matricule: "265049"
+>     isi.sn/devoir: kubernetes
+> EOF
+bash: ./scripts/setup-cluster.shcat: No such file or directory
+[20:14:57 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ cat k8s/00-namespace.yam l
+[20:15:16 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ kubectl apply -f k8s/00- namespace.yaml
+error: no objects passed to apply
+[20:15:16 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ ./scripts/empreinte.sh 1 printf 'apiVersion: v1\nkind: Namespace\nmetadata:\n  name: ex-265049\n  labels:\n     isi.sn/matricule: "265049"\n    isi.sn/devoir: kubernetes\n' > k8s/00-namespace.ya ml
+[20:15:48 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ cat k8s/00-namespace.yam l
+Créez d’abord votre namespace (k8s/00-namespace.yaml)
+[20:15:59 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ cat k8s/00-namespace.yam l
+Créez d’abord votre namespace (k8s/00-namespace.yaml)
+[20:16:25 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ cat k8s/00-namespace.yam l
+Créez d’abord votre namespace (k8s/00-namespace.yaml)
+[20:16:34 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ printf '%s\n' 'apiVersio n: v1' 'kind: Namespace' 'metadata:' '  name: ex-265049' '  labels:' '    isi.sn/mat ricule: "265049"' '    isi.sn/devoir: kubernetes' > k8s/00-namespace.yaml; head k8s/ 00-namespace.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ex-265049
+  labels:
+    isi.sn/matricule: "265049"
+    isi.sn/devoir: kubernetes
+[20:17:16 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ kubectl apply -f k8s/00- namespace.yaml
+namespace/ex-265049 created
+[20:17:34 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ ./scripts/setup-cluster. sh
+== Contexte et nœuds
+docker-desktop
+NAME             STATUS   ROLES           AGE   VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE         KERNEL-VERSION             CONTAINER-RUNTIME
+docker-desktop   Ready    control-plane   28d   v1.36.1   192.168.65.3   <none>        Docker Desktop   6.12.76-linuxkit (amd64)   docker://29.6.1
+== Installation de metrics-server
+serviceaccount/metrics-server created
+clusterrole.rbac.authorization.k8s.io/system:aggregated-metrics-reader created
+clusterrole.rbac.authorization.k8s.io/system:metrics-server created
+rolebinding.rbac.authorization.k8s.io/metrics-server-auth-reader created
+clusterrolebinding.rbac.authorization.k8s.io/metrics-server:system:auth-delegator created
+clusterrolebinding.rbac.authorization.k8s.io/system:metrics-server created
+service/metrics-server created
+deployment.apps/metrics-server created
+apiservice.apiregistration.k8s.io/v1beta1.metrics.k8s.io created
+deployment.apps/metrics-server patched
+NAME                 PROVISIONER          RECLAIMPOLICY   VOLUMEBINDINGMODE   ALLOWVOLUMEEXPANSION   AGE
+hostpath (default)   docker.io/hostpath   Delete          Immediate           false                  28d
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+metrics-server   0/1     1            0           1s
+Cluster prêt. metrics-server peut mettre 1 à 2 minutes avant de fournir des mesures.
+[20:18:13 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ ./scripts/empreinte.sh 1 [A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[K1
+matricule  : 265049
+empreinte  : n° 1
+date (UTC) : 2026-12-23 20:18:35
+machine    : 192.168.1.7 — Darwin 25.6.0
+contexte   : docker-desktop
+namespace  : ex-265049 (uid 7cf4fc2b-1de5-48db-ad6e-0993ad12388a)
+nœuds      : docker-desktop=192.168.65.3 uid=6967e398-82ca-4b50-8a8e-6b24ee8c3070 créé=2026-11-25T19:52:00Z 
+kubelet    : v1.36.1
+EMPREINTE  : 3bc9ccc6fcf4
+[20:18:35 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ clear; source scripts/pa rams.sh 265049; kubectl get nodes -o wide; cat preuves/empreinte-s1.txt
+[3J[H[2J==== Paramètres personnels — matricule 265049 ====
+Namespace .............. ex-265049
+Réplicas de l'API ...... 3
+Limite mémoire API ..... 96Mi
+NodePort front ......... 30149
+NodePort Adminer ....... 31149
+Base PostgreSQL ........ isi_265049
+Couleur du front ....... slateblue
+Nœud ................... docker-desktop
+Accès aux NodePorts .... http://127.0.0.1:<port>
+NAME             STATUS   ROLES           AGE   VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE         KERNEL-VERSION             CONTAINER-RUNTIME
+docker-desktop   Ready    control-plane   28d   v1.36.1   192.168.65.3   <none>        Docker Desktop   6.12.76-linuxkit (amd64)   docker://29.6.1
+matricule  : 265049
+empreinte  : n° 1
+date (UTC) : 2026-12-23 20:18:35
+machine    : 192.168.1.7 — Darwin 25.6.0
+contexte   : docker-desktop
+namespace  : ex-265049 (uid 7cf4fc2b-1de5-48db-ad6e-0993ad12388a)
+nœuds      : docker-desktop=192.168.65.3 uid=6967e398-82ca-4b50-8a8e-6b24ee8c3070 créé=2026-11-25T19:52:00Z 
+kubelet    : v1.36.1
+EMPREINTE  : 3bc9ccc6fcf4
+[20:21:40 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ 

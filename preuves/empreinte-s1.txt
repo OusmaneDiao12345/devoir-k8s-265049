@@ -1,0 +1,9 @@
+matricule  : 265049
+empreinte  : n° 1
+date (UTC) : 2026-12-23 20:18:35
+machine    : 192.168.1.7 — Darwin 25.6.0
+contexte   : docker-desktop
+namespace  : ex-265049 (uid 7cf4fc2b-1de5-48db-ad6e-0993ad12388a)
+nœuds      : docker-desktop=192.168.65.3 uid=6967e398-82ca-4b50-8a8e-6b24ee8c3070 créé=2026-11-25T19:52:00Z 
+kubelet    : v1.36.1
+EMPREINTE  : 3bc9ccc6fcf4

@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: etudiant
+  namespace: ex-265049
+data:
+  MATRICULE: "265049"
+  NOM_COMPLET: "Ousmane Ba"
+  COULEUR: slateblue

@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ex-265049
+  labels:
+    isi.sn/matricule: "265049"
+    isi.sn/devoir: kubernetes
