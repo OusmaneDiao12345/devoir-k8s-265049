@@ -728,4 +728,26 @@ service/front unchanged
 deployment.apps/front restarted
 [21:15:47 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ kubectl rollout status d eploy/front
 deployment "front" successfully rolled out
-[21:15:56 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ 
+[21:15:56 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ git add k8s preuves
+[21:16:11 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ git commit -m "ex3 : fro nt, services, dns"
+[main 280b887] ex3 : front, services, dns
+ 6 files changed, 166 insertions(+), 1 deletion(-)
+ create mode 100644 k8s/20-front.yaml
+ create mode 100644 preuves/Capture 10.png
+ create mode 100644 preuves/Capture 11.png
+ create mode 100644 preuves/Capture 8.png
+ create mode 100644 preuves/Capture 9.png
+[21:16:20 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ git push
+Enumerating objects: 14, done.
+Counting objects:   7% (1/14)Counting objects:  14% (2/14)Counting objects:  21% (3/14)Counting objects:  28% (4/14)Counting objects:  35% (5/14)Counting objects:  42% (6/14)Counting objects:  50% (7/14)Counting objects:  57% (8/14)Counting objects:  64% (9/14)Counting objects:  71% (10/14)Counting objects:  78% (11/14)Counting objects:  85% (12/14)Counting objects:  92% (13/14)Counting objects: 100% (14/14)Counting objects: 100% (14/14), done.
+Delta compression using up to 8 threads
+Compressing objects:  10% (1/10)Compressing objects:  20% (2/10)Compressing objects:  30% (3/10)Compressing objects:  40% (4/10)Compressing objects:  50% (5/10)Compressing objects:  60% (6/10)Compressing objects:  70% (7/10)Compressing objects:  80% (8/10)Compressing objects:  90% (9/10)Compressing objects: 100% (10/10)Compressing objects: 100% (10/10), done.
+Writing objects:  10% (1/10)Writing objects:  20% (2/10)Writing objects:  30% (3/10)Writing objects:  40% (4/10)Writing objects:  50% (5/10)Writing objects:  60% (6/10)Writing objects:  70% (7/10), 1.09 MiB | 1.25 MiB/sWriting objects:  80% (8/10), 1.09 MiB | 1.25 MiB/sWriting objects:  90% (9/10), 1.09 MiB | 1.25 MiB/sWriting objects: 100% (10/10), 1.09 MiB | 1.25 MiB/sWriting objects: 100% (10/10), 2.57 MiB | 1.97 MiB/s, done.
+Total 10 (delta 4), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas:   0% (0/4)[Kremote: Resolving deltas:  25% (1/4)[Kremote: Resolving deltas:  50% (2/4)[Kremote: Resolving deltas:  75% (3/4)[Kremote: Resolving deltas: 100% (4/4)[Kremote: Resolving deltas: 100% (4/4), completed with 4 local objects.[K
+To https://github.com/OusmaneDiao12345/devoir-k8s-265049.git
+   a369a4a..280b887  main -> main
+[21:16:33 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ cgit add k8s preuves
+bash: cgit: command not found
+[21:19:21 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ exit
+exit
