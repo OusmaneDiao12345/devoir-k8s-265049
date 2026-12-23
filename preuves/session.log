@@ -624,4 +624,108 @@ NAME                  CPU(cores)   MEMORY(bytes)
 api-8f85b6cf8-2dgtx   1m           13Mi            
 api-8f85b6cf8-d8rt7   1m           15Mi            
 api-8f85b6cf8-ml8m8   1m           12Mi            
-[20:56:49 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ 
+[20:56:49 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ git add k8s preuves
+[20:59:39 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ git commit -m "ex2 : api , rollout, hpa"
+[main a369a4a] ex2 : api, rollout, hpa
+ 9 files changed, 423 insertions(+), 1 deletion(-)
+ create mode 100644 k8s/10-api.yaml
+ rename preuves/{image.png => Capture 01.png} (100%)
+ rename preuves/{image copy 2.png => Capture 2.png} (100%)
+ create mode 100644 preuves/Capture 4.png
+ create mode 100644 preuves/Capture 6.png
+ create mode 100644 preuves/Capture 7.png
+ rename preuves/{image copy.png => capture 3.png} (100%)
+ create mode 100644 preuves/capture 5.png
+[20:59:49 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ git push
+Enumerating objects: 14, done.
+Counting objects:   7% (1/14)Counting objects:  14% (2/14)Counting objects:  21% (3/14)Counting objects:  28% (4/14)Counting objects:  35% (5/14)Counting objects:  42% (6/14)Counting objects:  50% (7/14)Counting objects:  57% (8/14)Counting objects:  64% (9/14)Counting objects:  71% (10/14)Counting objects:  78% (11/14)Counting objects:  85% (12/14)Counting objects:  92% (13/14)Counting objects: 100% (14/14)Counting objects: 100% (14/14), done.
+Delta compression using up to 8 threads
+Compressing objects:  10% (1/10)Compressing objects:  20% (2/10)Compressing objects:  30% (3/10)Compressing objects:  40% (4/10)Compressing objects:  50% (5/10)Compressing objects:  60% (6/10)Compressing objects:  70% (7/10)Compressing objects:  80% (8/10)Compressing objects:  90% (9/10)Compressing objects: 100% (10/10)Compressing objects: 100% (10/10), done.
+Writing objects:  10% (1/10)Writing objects:  20% (2/10)Writing objects:  30% (3/10)Writing objects:  40% (4/10)Writing objects:  50% (5/10)Writing objects:  60% (6/10)Writing objects:  60% (6/10), 1.07 MiB | 1.00 MiB/sWriting objects:  70% (7/10), 1.07 MiB | 1.00 MiB/sWriting objects:  80% (8/10), 1.07 MiB | 1.00 MiB/sWriting objects:  90% (9/10), 1.07 MiB | 1.00 MiB/sWriting objects: 100% (10/10), 1.07 MiB | 1.00 MiB/sWriting objects: 100% (10/10), 3.55 MiB | 2.50 MiB/s, done.
+Total 10 (delta 3), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas:   0% (0/3)[Kremote: Resolving deltas:  33% (1/3)[Kremote: Resolving deltas:  66% (2/3)[Kremote: Resolving deltas: 100% (3/3)[Kremote: Resolving deltas: 100% (3/3), completed with 3 local objects.[K
+To https://github.com/OusmaneDiao12345/devoir-k8s-265049.git
+   b14c718..a369a4a  main -> main
+[21:00:07 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ : > k8s/20-front.yaml; o pen -e k8s/20-front.yaml
+[21:02:14 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ kubectl apply -f k8s/20- front.yaml
+configmap/front-site created
+deployment.apps/front created
+service/front created
+[21:02:48 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ kubectl rollout status d eploy/frontclear; for i in $(seq 1 8); do curl -s http://127.0.0.1:30149/api/hostnam e; echo; done; kubectl get pods -l app=api
+Error from server (NotFound): deployments.apps "frontclear" not found
+api-8f85b6cf8-d8rt7
+api-8f85b6cf8-d8rt7
+api-8f85b6cf8-d8rt7
+api-8f85b6cf8-ml8m8
+api-8f85b6cf8-2dgtx
+api-8f85b6cf8-d8rt7
+api-8f85b6cf8-2dgtx
+api-8f85b6cf8-2dgtx
+NAME                  READY   STATUS    RESTARTS   AGE
+api-8f85b6cf8-2dgtx   1/1     Running   0          17m
+api-8f85b6cf8-d8rt7   1/1     Running   0          17m
+api-8f85b6cf8-ml8m8   1/1     Running   0          16m
+[21:05:08 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ clear; kubectl get endpo intslices -o wide -l kubernetes.io/service-name=api
+[3J[H[2JNAME        ADDRESSTYPE   PORTS   ENDPOINTS                       AGE
+api-m6brn   IPv4          8080    10.1.0.71,10.1.0.72,10.1.0.73   22m
+[21:07:02 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ kubectl run dns --rm -it  --restart=Never --image=public.ecr.aws/docker/library/busybox:1.36 -- nslookup api. ex-265049.svc.cluster.localsed -i '' 's|devoir Kubernetes</h1>|devoir Kubernetes - V ersion 2</h1>|' k8s/20-front.yaml
+BusyBox v1.36.1 (2023-05-18 22:34:17 UTC) multi-call binary.
+
+Usage: nslookup [-type=QUERY_TYPE] [-debug] HOST [DNS_SERVER]
+
+Query DNS about HOST
+
+QUERY_TYPE: soa,ns,a,aaaa,cname,mx,txt,ptr,srv,any
+pod "dns" deleted from ex-265049 namespace
+pod ex-265049/dns terminated (Error)
+[21:08:24 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ kubectl apply -f k8s/20- front.yamlkubectl rollout restart deploy/front
+error: Unexpected args: [rollout restart deploy/front]
+See 'kubectl apply -h' for help and examples
+[21:09:27 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ kubectl rollout status d eploy/frontgit add k8s preuves
+error: there is no need to specify a resource type as a separate argument when passing arguments in resource/name form (e.g. 'kubectl get resource/<resource_name>' instead of 'kubectl get resource resource/<resource_name>'
+[21:09:40 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ git commit -m "ex3 : fro nt, services, dns"
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	[31mmodified:   preuves/session.log[m
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	[31mk8s/20-front.yaml[m
+	[31mpreuves/Capture 10.png[m
+	[31mpreuves/Capture 11.png[m
+	[31mpreuves/Capture 8.png[m
+	[31mpreuves/Capture 9.png[m
+
+no changes added to commit (use "git add" and/or "git commit -a")
+[21:09:40 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ git pushclear; kubectl g et endpointslices -o wide -l kubernetes.io/service-name=api
+git: 'pushclear' is not a git command. See 'git --help'.
+NAME        ADDRESSTYPE   PORTS   ENDPOINTS                       AGE
+api-m6brn   IPv4          8080    10.1.0.71,10.1.0.72,10.1.0.73   26m
+[21:10:22 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ clear; kubectl get endpo intslices -o wide -l kubernetes.io/service-name=api[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[K
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[Kclear
+[3J[H[2J[21:11:22 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ clear; kubectl get endpo intslices -o wide -l kubernetes.io/service-name=api
+[3J[H[2JNAME        ADDRESSTYPE   PORTS   ENDPOINTS                       AGE
+api-m6brn   IPv4          8080    10.1.0.71,10.1.0.72,10.1.0.73   27m
+[21:11:24 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ kubectl run dns --rm -it  --restart=Never --image=public.ecr.aws/docker/library/busybox:1.36 -- nslookup api. ex-265049.svc.cluster.local
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+Name:	api.ex-265049.svc.cluster.local
+Address: 10.98.242.124
+
+
+pod "dns" deleted from ex-265049 namespace
+[21:12:28 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ grep "Version 2" k8s/20- front.yaml
+[21:13:58 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ kubectl apply -f k8s/20- front.yaml
+configmap/front-site unchanged
+deployment.apps/front unchanged
+service/front unchanged
+[21:14:13 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ kubectl rollout restart  deploy/front
+deployment.apps/front restarted
+[21:15:47 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ kubectl rollout status d eploy/front
+deployment "front" successfully rolled out
+[21:15:56 265049@192 devoir-k8s-M1GLcs-26-5049-Ousmane-Ba]$ 
